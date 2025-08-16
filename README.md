@@ -43,3 +43,4 @@ From the frontend webpage, you can download the original image, the annotated im
 -   **FastAPI:** [https://fastapi.tiangolo.com/#example](https://fastapi.tiangolo.com/#example)
 -   **Pillow (for image annotation):** [https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html](https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html)
 -   **Frontend (HTML, CSS, JS):** The frontend code was written with the help of ChatGPT.
+-   **YOLOv8 Usage Examples:** [https://docs.ultralytics.com/models/yolov8/#yolov8-usage-examples](https://docs.ultralytics.com/models/yolov8/#yolov8-usage-examples)
