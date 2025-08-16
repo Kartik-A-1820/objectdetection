@@ -34,9 +34,9 @@ This project is an object detection API that uses YOLOv8.
 The backend API provides an interactive documentation page where you can test the detection endpoint.
 Once the containers are up and running, you can access it at `http://localhost:8000/docs`.
 
-### Downloading Annotations
+### Downloading Results
 
-From the frontend webpage, you can save the annotations by clicking the 'Download JSON' button.
+From the frontend webpage, you can download the original image, the annotated image, and the annotations in JSON format by clicking the respective download buttons.
 
 ## References
 
