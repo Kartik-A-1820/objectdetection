@@ -33,3 +33,9 @@ This project is an object detection API that uses YOLOv8.
 
 The backend API provides an interactive documentation page where you can test the detection endpoint.
 Once the containers are up and running, you can access it at `http://localhost:8000/docs`.
+
+## References
+
+-   **FastAPI:** [https://fastapi.tiangolo.com/#example](https://fastapi.tiangolo.com/#example)
+-   **Pillow (for image annotation):** [https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html](https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html)
+-   **Frontend (HTML, CSS, JS):** The frontend code was written with the help of ChatGPT.
