@@ -1,5 +1,5 @@
 (function () {
-    const apiBase = document.querySelector('meta[name="api-base-url"]').content.replace(/\/+$/,'');
+    const apiBase = document.querySelector('meta[name="api-base-url"]').content.replace(/\/+$/, '');
     const els = {
       apiStatus: document.getElementById('apiStatus'),
       themeToggle: document.getElementById('themeToggle'),
@@ -173,6 +173,39 @@
       a.click();
       a.remove();
     });
+
+    // Download Images
+    els.downloadOrigBtn.addEventListener('click', async () => {
+        if (!lastJson) return;
+        try {
+            const response = await fetch(toTmpUrl(lastJson.orig_img_path));
+            const blob = await response.blob();
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `original_${Date.now()}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        } catch (e) {
+            alert('Failed to download image.');
+        }
+    });
+
+    els.downloadAnnotBtn.addEventListener('click', async () => {
+        if (!lastJson) return;
+        try {
+            const response = await fetch(toTmpUrl(lastJson.annotated_img_path));
+            const blob = await response.blob();
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `annotated_${Date.now()}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        } catch (e) {
+            alert('Failed to download image.');
+        }
+    });
   
     function toTmpUrl(path) {
       // Response returns "temp/<uuid>.jpg" -> expose via "/tmp/<uuid>.jpg"
@@ -197,26 +230,4 @@
       });
       obs.observe(el.parentElement, { attributes: true, attributeFilter: ['class'] });
     }
-  // Download Images
-    els.downloadOrigBtn.addEventListener('click', () => {
-        if (!lastJson) return;
-        const a = document.createElement('a');
-        a.href = toTmpUrl(lastJson.orig_img_path);
-        a.download = `original_${Date.now()}.jpg`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-    });
-
-    els.downloadAnnotBtn.addEventListener('click', () => {
-        if (!lastJson) return;
-        const a = document.createElement('a');
-        a.href = toTmpUrl(lastJson.annotated_img_path);
-        a.download = `annotated_${Date.now()}.jpg`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-    });
-
-  })();
-  
+})();
