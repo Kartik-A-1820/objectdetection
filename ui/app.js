@@ -17,6 +17,8 @@
       annotImg: document.getElementById('annotImg'),
       jsonOut: document.getElementById('jsonOut'),
       downloadJsonBtn: document.getElementById('downloadJsonBtn'),
+      downloadOrigBtn: document.getElementById('downloadOrigBtn'),
+      downloadAnnotBtn: document.getElementById('downloadAnnotBtn'),
       thresholdRange: document.getElementById('thresholdRange'),
       thresholdValue: document.getElementById('thresholdValue'),
     };
@@ -195,5 +197,26 @@
       });
       obs.observe(el.parentElement, { attributes: true, attributeFilter: ['class'] });
     }
+  // Download Images
+    els.downloadOrigBtn.addEventListener('click', () => {
+        if (!lastJson) return;
+        const a = document.createElement('a');
+        a.href = toTmpUrl(lastJson.orig_img_path);
+        a.download = `original_${Date.now()}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    });
+
+    els.downloadAnnotBtn.addEventListener('click', () => {
+        if (!lastJson) return;
+        const a = document.createElement('a');
+        a.href = toTmpUrl(lastJson.annotated_img_path);
+        a.download = `annotated_${Date.now()}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    });
+
   })();
   
