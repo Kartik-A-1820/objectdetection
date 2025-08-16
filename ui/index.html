@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <title>Object Detection — UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Set your API base here (no trailing slash) -->
+  <meta name="api-base-url" content="http://127.0.0.1:8000" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">Object Detection</div>
+    <div class="right">
+      <span id="apiStatus" class="chip">Checking API…</span>
+      <button id="themeToggle" class="btn secondary" aria-label="Toggle theme">🌗</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Upload Image</h2>
+
+      <div class="control-row">
+        <label for="thresholdRange">
+          <strong>Threshold:</strong>
+          <span id="thresholdValue">0.50</span>
+        </label>
+        <input id="thresholdRange" type="range" min="0" max="1" step="0.01" value="0.5" />
+      </div>
+
+      <div id="dropZone" class="dropzone" tabindex="0">
+        <input id="fileInput" type="file" accept="image/*" hidden />
+        <div class="dz-inner">
+          <p>Drag & drop an image here, or</p>
+          <button id="browseBtn" class="btn">Browse</button>
+        </div>
+      </div>
+
+      <div id="previewWrap" class="preview hidden">
+        <h3>Preview</h3>
+        <img id="previewImg" alt="Selected preview" />
+        <div class="actions">
+          <button id="detectBtn" class="btn primary">Run Detection</button>
+          <button id="clearBtn" class="btn secondary">Clear</button>
+        </div>
+        <div id="progress" class="progress hidden">
+          <div class="bar" id="progressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <h2>Result</h2>
+      <div class="grid">
+        <div>
+          <h3>Original</h3>
+          <img id="origImg" class="result-img" alt="Original" />
+        </div>
+        <div>
+          <h3>Annotated</h3>
+          <img id="annotImg" class="result-img" alt="Annotated" />
+        </div>
+      </div>
+
+      <div class="split">
+        <h3>JSON</h3>
+        <div class="spacer"></div>
+        <button id="downloadJsonBtn" class="btn">Download JSON</button>
+      </div>
+      <pre id="jsonOut" class="code"></pre>
+    </section>
+
+    <section class="card subtle">
+      <h3>Notes</h3>
+      <ul>
+        <li>UI talks to a FastAPI backend.</li>
+        <li>Results are served under <code>/tmp/…</code> and are erased after ~10 minutes.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">© Demo UI</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

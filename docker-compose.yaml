@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./ai
+    container_name: ai-backend
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./ui
+    container_name: ui-frontend
+    ports:
+      - "8050:8050"
