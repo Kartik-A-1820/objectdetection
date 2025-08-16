@@ -28,3 +28,8 @@ This project is an object detection API that uses YOLOv8.
 
 6.  The backend API will be available at `http://localhost:8000`.
 7.  The frontend UI will be available at `http://localhost:8050`.
+
+### Testing the backend
+
+The backend API provides an interactive documentation page where you can test the detection endpoint.
+Once the containers are up and running, you can access it at `http://localhost:8000/docs`.
