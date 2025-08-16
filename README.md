@@ -34,6 +34,10 @@ This project is an object detection API that uses YOLOv8.
 The backend API provides an interactive documentation page where you can test the detection endpoint.
 Once the containers are up and running, you can access it at `http://localhost:8000/docs`.
 
+### Downloading Annotations
+
+From the frontend webpage, you can save the annotations by clicking the 'Download JSON' button.
+
 ## References
 
 -   **FastAPI:** [https://fastapi.tiangolo.com/#example](https://fastapi.tiangolo.com/#example)
