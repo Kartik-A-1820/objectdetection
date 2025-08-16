@@ -1,25 +1,4 @@
-# Force CPU-only PyTorch wheels
---extra-index-url https://download.pytorch.org/whl/cpu
-
-# Core ML/DL stack (CPU only)
-torch==2.2.2+cpu
-torchvision==0.17.2+cpu
-
-#ultralytics --no-deps
-opencv-python-headless==4.10.0.84
-
-# Only what we actually use
-numpy==1.26.4
-pillow==10.3.0
-matplotlib==3.9.0
-pandas==2.2.2
-pyyaml==6.0.2
-psutil==5.9.8
-requests==2.32.3
-tqdm==4.66.4
-
-# Web framework
-fastapi==0.111.0
-pydantic==2.8.2
-uvicorn==0.30.3
-python-multipart==0.0.9
+fastapi
+pydantic
+uvicorn
+python-multipart

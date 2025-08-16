@@ -1,11 +1,8 @@
-FROM python:3.9-slim-buster 
+FROM ultralytics/ultralytics:latest-cpu
 
 WORKDIR /app
 
-
 COPY requirements.txt .
-
-RUN pip install ultralytics --no-deps
 
 RUN pip install --no-cache-dir -r requirements.txt
 
